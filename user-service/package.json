@@ -18,10 +18,16 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
+    "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js",
+    "migration:generate": "npm run typeorm -- migration:generate src/migrations/InitMigration -d src/data-source.ts",
+    "migration:run": "npm run typeorm -- migration:run -d src/data-source.ts",
+    "migration:create": "npm run typeorm -- migration:create src/migrations/CreateUsersTable",
+    "migration:revert": "npx typeorm migration:revert -d src/app.module.ts",
     "dispatch-messages": "node dist/dispatch.bootstrap.js",
     "handle-messages": "node dist/consumer.bootstrap.js",
     "dispatch": "ts-node src/bootstrap/dispatch.bootstrap.ts",
-    "handle": "ts-node src/bootstrap/consumer.bootstrap.ts"
+    "handle": "ts-node src/bootstrap/consumer.bootstrap.ts",
+    "worker": "ts-node src/bootstrap/worker.bootstrap.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.13",
@@ -29,6 +35,7 @@
     "@nestjs/core": "^11.1.13",
     "@nestjs/microservices": "^11.1.13",
     "@nestjs/platform-express": "^11.1.13",
+    "@nestjs/schedule": "^6.1.1",
     "@nestjs/typeorm": "^11.0.0",
     "amqp-connection-manager": "^5.0.0",
     "amqplib": "^0.10.9",

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { RabbitConnection } from './rabbit.connection';
+import { randomUUID } from 'crypto';
 
 @Injectable()
 export class PublisherService {
@@ -10,14 +11,19 @@ export class PublisherService {
     const channel = await conn.createChannel();
 
     await channel.assertExchange('orders.fanout', 'fanout', { durable: true });
-    channel.publish(
-      'orders.fanout',
-      'fanout',
-      Buffer.from(JSON.stringify(message)),
-      { persistent: true },
-    );
 
-    console.log('Published:', message.id);
+    const event = {
+      id: randomUUID(),
+      type: 'ORDER_CREATED',
+      message,
+      createdAt: new Date(),
+    };
+
+    channel.publish('orders.fanout', '', Buffer.from(JSON.stringify(event)), {
+      persistent: true,
+    });
+
+    console.log('Published event:', event.id);
     await channel.close();
   }
 }

@@ -3,11 +3,11 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 @Entity('Outbox')
 export class Outbox {
   @PrimaryGeneratedColumn('uuid')
-  id: number;
+  id: string;
 
-  @Column('simple-json')
+  @Column('jsonb')
   message: object;
 
   @Column({ default: 'PENDING' })
-  status: 'PENDING' | 'COMPLETED';
+  status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
 }
