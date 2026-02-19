@@ -6,6 +6,6 @@ import { ConsumerService } from './consumer.service';
 @Module({
   imports: [],
   providers: [RabbitConnection, PublisherService, ConsumerService],
-  exports: [PublisherService, ConsumerService],
+  exports: [RabbitConnection, PublisherService, ConsumerService],
 })
 export class MessagingModule {}

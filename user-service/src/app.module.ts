@@ -6,13 +6,11 @@ import { Inbox } from './inbox/inbox.entity';
 import { AppController } from './app.controller';
 import { MessagingModule } from './messaging/messaging.module';
 import { OutboxService } from './services/outbox.service';
-import { ScheduleModule } from '@nestjs/schedule';
 import { DispatchCronService } from './dispatch/dispatch-cron.service';
 import { Outbox } from './outbox/outbox.entity';
 
 @Module({
   imports: [
-    ScheduleModule.forRoot(),
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],

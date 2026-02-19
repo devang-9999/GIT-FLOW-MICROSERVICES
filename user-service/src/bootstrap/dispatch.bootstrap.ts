@@ -1,9 +1,9 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from '../app.module';
+import { DispatchModule } from '../dispatch/dispatch.module';
 import { DataSource } from 'typeorm';
 
 async function bootstrap() {
-  const app = await NestFactory.createApplicationContext(AppModule);
+  const app = await NestFactory.createApplicationContext(DispatchModule);
 
   const dataSource = app.get(DataSource);
   if (!dataSource.isInitialized) {

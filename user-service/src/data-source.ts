@@ -16,7 +16,6 @@ const rawDataSourceOptions = {
   entities: [Inbox, Outbox],
   migrations: ['dist/migrations/*.js'],
   logging: true,
-  //   autoLoadEntities: true,
 };
 
 export const dataSourceOptions = rawDataSourceOptions as DataSourceOptions;
