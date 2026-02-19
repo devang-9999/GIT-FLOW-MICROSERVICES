@@ -11,7 +11,6 @@ async function bootstrap() {
   if (!dataSource.isInitialized) {
     await dataSource.initialize();
   }
-
   console.log('Database connected');
 
   const consumer = app.get(ConsumerService);
